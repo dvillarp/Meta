@@ -1,0 +1,11 @@
+.portada { text-align: center; padding: 8px 0 2px; }
+.portada h2 { margin: 8px 0 0; font-size: 24px; }
+.portada .ver { color: var(--acento-h); font-weight: 600; margin-top: 2px; }
+.portada .lema { color: var(--suave); margin: 10px auto 0; max-width: 460px; }
+.resumen { display: grid; grid-template-columns: minmax(90px, 30%) 1fr; gap: 6px 12px; margin: 0 0 10px; }
+.resumen span:nth-child(odd) { color: var(--suave); }
+.det summary { cursor: pointer; color: var(--acento-h); padding: 4px 0; }
+.datos { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 6px 12px; margin: 10px 0; font-size: 13px; }
+.datos dt { color: var(--suave); }
+.datos dd { margin: 0; word-break: break-word; user-select: text; }
+.pie { text-align: center; line-height: 1.6; }

@@ -1,0 +1,4 @@
+/* Ajustes solo de iPhone (PWA): muesca / isla dinámica y barra inferior */
+#bar { height: calc(52px + env(safe-area-inset-top)); flex-basis: calc(52px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+#views, #bienvenida { padding-bottom: env(safe-area-inset-bottom); }
+body { -webkit-touch-callout: none; }

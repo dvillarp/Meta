@@ -1,0 +1,101 @@
+/* DV PDF Tools — modo Editar (Writer). Sin estilos en línea: todo aquí (la CSP del visor no los permite). */
+
+/* ---------- botón Editar / Volver a Leer (arriba a la derecha, siempre visible) ---------- */
+#dvwToggle {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  height: 28px; margin: 2px 4px; padding: 0 12px; border: 0; border-radius: 14px;
+  background: #1E3A6B; color: #fff; font: 600 13px/1 system-ui, "Segoe UI", sans-serif;
+  cursor: pointer; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.35);
+}
+#dvwToggle:hover { background: #2a4d8f; }
+#dvwToggle.dvw-activo { background: #E30613; }
+#dvwToggle.dvw-activo:hover { background: #c20510; }
+#dvwToggle .dvw-punto { display: none; width: 8px; height: 8px; border-radius: 50%; background: #ffd400; }
+#dvwToggle.dvw-sucio .dvw-punto { display: inline-block; }
+#dvwToggle .dvw-txtc { display: none; }
+@media all and (max-width: 560px) { #dvwToggle { padding: 0 10px; margin: 2px 2px; } #dvwToggle .dvw-txt { display: none; } #dvwToggle .dvw-txtc { display: inline; } }
+/* Los botones de anotar propios de pdf.js se ocultan: la edición se hace con ✏️ Editar (así el modo Leer queda limpio). */
+#editorModeButtons, #editorModeSeparator { display: none !important; }
+
+/* ---------- barra de herramientas ---------- */
+:root { --dvw-h: 0px; }
+
+#dvwBar {
+  display: none; position: absolute; top: var(--toolbar-height, 32px); left: 0; right: 0; min-height: 46px; z-index: 99999;
+  box-sizing: border-box; align-items: center; gap: 4px; padding: 4px 8px; overflow-x: auto; overflow-y: hidden;
+  background: #eef2f8; border-bottom: 2px solid #1E3A6B; font: 13px/1 system-ui, "Segoe UI", sans-serif; color: #1b1f27;
+  white-space: nowrap; scrollbar-width: thin;
+}
+@media all and (min-width: 900px) { #dvwBar { flex-wrap: wrap; overflow: visible; } }
+body.dvw-on #dvwBar { display: flex; }
+body.dvw-on #viewerContainer, body.dvw-on #sidebarContent, body.dvw-on #viewsManager { top: calc(var(--toolbar-height, 32px) + var(--dvw-h)) !important; }
+body.dvw-on #editorModeButtons, body.dvw-on #editorModeSeparator { display: none !important; }
+#dvwBar button, #dvwBar select, #dvwBar input[type=number] {
+  flex: 0 0 auto; height: 34px; border: 1px solid #b5c0d3; border-radius: 6px; background: #fff; color: #1b1f27;
+  font: inherit; padding: 0 9px; cursor: pointer;
+}
+#dvwBar button:hover { background: #e2e9f6; }
+#dvwBar button.dvw-on { background: #1E3A6B; color: #fff; border-color: #1E3A6B; }
+#dvwBar button:disabled { opacity: .4; cursor: default; }
+#dvwBar input[type=color] { flex: 0 0 auto; width: 34px; height: 34px; padding: 2px; border: 1px solid #b5c0d3; border-radius: 6px; background: #fff; cursor: pointer; }
+#dvwBar input[type=number] { width: 58px; }
+#dvwBar .dvw-sep { flex: 0 0 1px; align-self: stretch; margin: 3px 4px; background: #b5c0d3; }
+#dvwBar .dvw-lbl { flex: 0 0 auto; font-size: 11px; color: #4a5568; }
+#dvwBar button.dvw-guardar { background: #1E3A6B; color: #fff; border-color: #1E3A6B; font-weight: 700; }
+#dvwBar button.dvw-guardar:hover { background: #2a4d8f; }
+#dvwBar .dvw-form { flex: 0 0 auto; padding: 5px 8px; border-radius: 6px; background: #fff7cc; border: 1px solid #e0c64a; font-size: 12px; }
+
+/* ---------- capa de objetos sobre cada página ---------- */
+.dvw-ov { position: absolute; inset: 0; z-index: 8; pointer-events: none; container-type: size; overflow: hidden; }
+body.dvw-on.dvw-crea .dvw-ov { pointer-events: auto; cursor: crosshair; touch-action: none; }
+body.dvw-on.dvw-crea.dvw-t-text .dvw-ov { cursor: text; }
+.dvw-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.dvw-svg * { pointer-events: none; }
+body.dvw-on.dvw-t-sel .dvw-svg .dvw-hit { pointer-events: stroke; stroke: transparent; fill: none; cursor: move; }
+body.dvw-on.dvw-t-sel .dvw-svg .dvw-hitf { pointer-events: all; cursor: move; }
+.dvw-o { position: absolute; box-sizing: border-box; pointer-events: none; }
+body.dvw-on.dvw-t-sel .dvw-o { pointer-events: auto; cursor: move; touch-action: none; }
+.dvw-text { white-space: pre; line-height: 1.2; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+.dvw-cover { background: #fff; overflow: hidden; }
+.dvw-cover .dvw-ct { position: absolute; left: 0; top: 0; white-space: pre; line-height: 1.2; padding: 0 .4cqw; user-select: none; -webkit-user-select: none; }
+.dvw-img img { width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.dvw-edit { outline: 2px solid #E30613; outline-offset: 1px; user-select: text !important; -webkit-user-select: text !important; cursor: text !important; min-width: 2cqw; }
+.dvw-wm, .dvw-num { position: absolute; pointer-events: none; white-space: pre; user-select: none; -webkit-user-select: none; line-height: 1; }
+.dvw-wm { transform-origin: 50% 50%; }
+.dvw-selbox { position: absolute; z-index: 3; box-sizing: border-box; border: 1.5px dashed #E30613; pointer-events: none; }
+.dvw-handle { position: absolute; right: -8px; bottom: -8px; width: 16px; height: 16px; border-radius: 3px; background: #E30613; border: 2px solid #fff; box-sizing: border-box; pointer-events: auto; cursor: nwse-resize; touch-action: none; }
+.dvw-prev { position: absolute; box-sizing: border-box; pointer-events: none; }
+.dvw-prev-rect { border: 1.5px solid #E30613; background: rgba(227,6,19,.08); }
+.dvw-prev-cov { border: 1.5px dashed #E30613; background: rgba(255,255,255,.85); }
+
+/* ---------- diálogos ---------- */
+.dvw-modal { position: fixed; inset: 0; z-index: 200000; display: flex; align-items: center; justify-content: center; background: rgba(15,23,42,.55); padding: 12px; box-sizing: border-box; }
+.dvw-caja { background: #fff; color: #1b1f27; border-radius: 10px; max-width: 760px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.45); font: 14px/1.4 system-ui, "Segoe UI", sans-serif; }
+.dvw-caja h2 { margin: 0; padding: 12px 16px; font-size: 16px; color: #fff; background: #1E3A6B; border-radius: 10px 10px 0 0; border-bottom: 3px solid #E30613; }
+.dvw-cuerpo { padding: 12px 16px; overflow: auto; }
+.dvw-cuerpo p { margin: 0 0 8px; }
+.dvw-cuerpo label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.dvw-cuerpo label > span:first-child { flex: 0 0 120px; }
+.dvw-cuerpo input[type=text], .dvw-cuerpo input[type=number], .dvw-cuerpo select { flex: 1 1 auto; min-width: 0; height: 32px; border: 1px solid #b5c0d3; border-radius: 6px; padding: 0 8px; font: inherit; box-sizing: border-box; }
+.dvw-cuerpo input[type=range] { flex: 1 1 auto; }
+.dvw-cuerpo input[type=color] { width: 44px; height: 32px; padding: 2px; border: 1px solid #b5c0d3; border-radius: 6px; }
+.dvw-pie { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid #d5dbe6; }
+.dvw-pie button, .dvw-cuerpo button.dvw-b { height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid #b5c0d3; background: #fff; color: #1b1f27; font: inherit; cursor: pointer; }
+.dvw-pie button.dvw-ok { background: #1E3A6B; color: #fff; border-color: #1E3A6B; font-weight: 700; }
+.dvw-pie button.dvw-peligro { background: #E30613; color: #fff; border-color: #E30613; }
+.dvw-aviso { padding: 8px 10px; border-radius: 6px; background: #fff7cc; border: 1px solid #e0c64a; font-size: 13px; margin: 6px 0; }
+#dvwFirmaCv { width: 100%; height: 200px; border: 1px dashed #1E3A6B; border-radius: 8px; background: #fff; touch-action: none; display: block; }
+.dvw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.dvw-pag { border: 1.5px solid #b5c0d3; border-radius: 8px; padding: 6px; background: #f6f8fc; text-align: center; position: relative; }
+.dvw-pag.dvw-del { opacity: .35; border-color: #E30613; }
+.dvw-pag.dvw-sel { border-color: #1E3A6B; background: #e2e9f6; }
+.dvw-pag.dvw-arr { outline: 2px dashed #E30613; }
+.dvw-pag .dvw-mini { height: 130px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.dvw-pag canvas { max-width: 100%; max-height: 130px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); transition: transform .15s; }
+.dvw-pag .dvw-n { font-size: 12px; margin: 4px 0; }
+.dvw-pag .dvw-bs { display: flex; justify-content: center; gap: 3px; flex-wrap: wrap; }
+.dvw-pag .dvw-bs button { width: 30px; height: 28px; border: 1px solid #b5c0d3; border-radius: 5px; background: #fff; cursor: pointer; font-size: 14px; padding: 0; }
+.dvw-pag input[type=checkbox] { position: absolute; left: 6px; top: 6px; width: 18px; height: 18px; }
+#dvwToast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 300000; max-width: 90vw; padding: 9px 16px; border-radius: 8px; background: #1b1f27; color: #fff; font: 14px/1.35 system-ui, "Segoe UI", sans-serif; opacity: 0; pointer-events: none; transition: opacity .25s; }
+#dvwToast.dvw-vis { opacity: 1; }
+#dvwToast.dvw-err { background: #b00020; }

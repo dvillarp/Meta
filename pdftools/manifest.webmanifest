@@ -1,0 +1,17 @@
+{
+  "name": "DV PDF Tools",
+  "short_name": "PDF Tools",
+  "description": "Lector y editor de PDF. Todo se hace en el dispositivo.",
+  "lang": "es",
+  "start_url": "./shell.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1F1F23",
+  "theme_color": "#1E3A6B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
